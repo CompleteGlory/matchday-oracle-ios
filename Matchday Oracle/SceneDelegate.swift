@@ -12,13 +12,36 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
 
-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+               options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        let window = UIWindow(windowScene: windowScene)
+        window.rootViewController = SplashViewController(
+            prepare: {
+                // start-up work goes here
+                // logged in : call upcoming matchday api
+            },
+            onFinish: { [weak self] in self?.showMainScreen() }
+        )
+        self.window = window
+        window.makeKeyAndVisible()
     }
 
+    private func showMainScreen() {
+        guard let window else { return }
+        let main = ViewController()
+        // your real first screen (tab bar or sign-in)
+        // Slide in from the right, like a navigation push. A Core Animation transition snapshots both screens,
+        // so the new one's first layout isn't animated (that's what made it drop in from the top).
+        let slide = CATransition()
+        slide.type = .push
+        slide.subtype = .fromRight
+        slide.duration = 0.35
+        slide.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        window.layer.add(slide, forKey: kCATransition)
+        window.rootViewController = main
+    }
+    
     func sceneDidDisconnect(_ scene: UIScene) {
         // Called as the scene is being released by the system.
         // This occurs shortly after the scene enters the background, or when its session is discarded.
