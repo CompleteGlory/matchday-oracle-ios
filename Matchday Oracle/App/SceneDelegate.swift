@@ -20,25 +20,31 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             prepare: {
                 // call /refresh if finished with success and still onfinished not called call /teams for optimistic preloading
             },
-            onFinish: { [weak self] in self?.showMainScreen() }
+            onFinish: { [weak self] in self?.showLogin() }
         )
         self.window = window
         window.makeKeyAndVisible()
     }
-
-    private func showMainScreen() {
+    
+    private func showLogin(){
+        let login = LoginViewController(onSignIn: { [weak self] in self?.showHome() })
+        let nav = UINavigationController(rootViewController: login)
+        nav.navigationBar.tintColor = .app(.primary)
+        setRoot(nav)
+    }
+    
+    private func showHome(){
+        setRoot(HomeViewController())
+    }
+    private func setRoot(_ viewController: UIViewController) {
         guard let window else { return }
-        let main = ViewController()
-        // your real first screen (tab bar or sign-in)
-        // Slide in from the right, like a navigation push. A Core Animation transition snapshots both screens,
-        // so the new one's first layout isn't animated (that's what made it drop in from the top).
         let slide = CATransition()
         slide.type = .push
         slide.subtype = .fromRight
         slide.duration = 0.35
-        slide.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        slide.timingFunction = CAMediaTimingFunction(name:.easeInEaseOut)
         window.layer.add(slide, forKey: kCATransition)
-        window.rootViewController = main
+        window.rootViewController = viewController
     }
     
     func sceneDidDisconnect(_ scene: UIScene) {
