@@ -75,8 +75,7 @@ final class MOButton: UIButton {
         let font = (style == .primary ? AppFont.labelLg : AppFont.labelMd).font
         let shown = isLoading ? (loadingTitle ?? title) : title
         let color = config.baseForegroundColor ?? .app(.onPrimary)
-        config.attributedTitle = AttributedString(shown, attributes: AttributeContainer([.font: font,
-                                                                                         .foregroundColor: color]))
+        config.attributedTitle = AttributedString(shown, attributes: AttributeContainer([.font: font,.foregroundColor: color]))
         config.imageColorTransformer = UIConfigurationColorTransformer { _ in color }
         config.activityIndicatorColorTransformer = UIConfigurationColorTransformer { _ in color }
         config.titleLineBreakMode = .byTruncatingTail
