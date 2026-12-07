@@ -20,13 +20,13 @@ enum AppColor: String, CaseIterable {
     case outlineVariant = "OutlineVariant"
 
     // Brand green
-    case primary = "Primary"
+    case primary = "BrandPrimary"
     case onPrimary = "OnPrimary"
     case primaryContainer = "PrimaryContainer"
     case onPrimaryContainer = "OnPrimaryContainer"
 
     // Neutral accents
-    case secondary = "Secondary"
+    case secondary = "BrandSecondary"
     case onSecondary = "OnSecondary"
     case secondaryContainer = "SecondaryContainer"
     case onSecondaryContainer = "OnSecondaryContainer"
